@@ -66,3 +66,7 @@ Protocol facts come from the work of these projects:
 [shark-x3](https://github.com/DavBfr/shark-x3).
 
 Written with the help of Claude Code.
+
+## License
+
+[MIT](LICENSE)

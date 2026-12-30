@@ -69,7 +69,7 @@ namespace X3Pro
                     if (id == -1 && wireless) throw new MouseAsleepException();
                     if (id != -1 && id != 0x10) throw new MouseException("This Attack Shark model isn't supported yet (code " + id.ToString("X2") + "). Nothing was changed on it.");
                     var pick = Shared.FirstOrDefault(c => c.Key == picked);
-                    if (pick == null) throw new PickModelException("Which Attack Shark is this? X3, X6 and R1 look the same to Windows.", Shared);
+                    if (pick == null) throw new PickModelException("Which Attack Shark is this? X3, X6 and R1 look the same over USB.", Shared);
                     caps = Copy(pick);
                 }
                 return new Mouse(port, new Xenta(port, battery) { Caps = caps }, wireless);

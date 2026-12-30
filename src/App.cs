@@ -210,7 +210,7 @@ namespace X3Pro
         }
 
         static readonly string[] GroupNames = { "Click", "DPI", "Media", "Other" };
-        static int GroupOf(ButtonAction a) { return a.Code[0] == 1 ? 0 : a.Code[0] == 20 ? 1 : Helper.Handles(a.Code) ? 2 : 3; }
+        static int GroupOf(ButtonAction a) { return a.Code[0] == 1 ? 0 : a.Code[0] == 20 ? 1 : ButtonAction.NeedsHelper(a.Code) ? 2 : 3; }
         void FillActions()
         {
             var p = F<StackPanel>("Actions"); p.Children.Clear();
@@ -293,7 +293,7 @@ namespace X3Pro
                 F<StackPanel>("Choice").Children.Add(b);
             }
         }
-        static void StartHelperIfNeeded(MouseState s) { if (s.Caps.Buttons && !s.Caps.NativeMedia && Stage.Slots.Any(b => Helper.Handles(s.GetButton(b)))) Helper.EnsureRunning(); }
+        static void StartHelperIfNeeded(MouseState s) { if (s.Caps.Buttons && !s.Caps.NativeMedia && Stage.Slots.Any(b => ButtonAction.NeedsHelper(s.GetButton(b)))) Helper.EnsureRunning(); }
         static Mouse Mouse_Open(out bool wireless) { var m = X3Pro.Mouse.Open(); wireless = m.Wireless; return m; }
 
         void Apply()

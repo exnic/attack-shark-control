@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Attack Shark Control
+Comment=Buttons, DPI and performance settings for Attack Shark mice
+Exec=attack-shark-control
+Icon=attack-shark-control
+Categories=Settings;HardwareSettings;
+Terminal=false

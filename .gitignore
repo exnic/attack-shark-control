@@ -5,3 +5,7 @@ culoare.txt
 model.txt
 setari-initiale.txt
 original-settings-*.txt
+bin/
+obj/
+dist/
+__pycache__/

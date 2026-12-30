@@ -1,0 +1,191 @@
+<Window xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" x:Class="X3Pro.MainWindow"
+        Title="Attack Shark Control" Icon="avares://attack-shark-control/Assets/icon.png" Width="1240" Height="780" MinWidth="1040" MinHeight="660" WindowStartupLocation="CenterScreen"
+        Background="#111316" Foreground="#EDF3F6" FontFamily="fonts:Inter#Inter, $Default" FontSize="14">
+  <Window.Resources>
+    <SolidColorBrush x:Key="Accent" Color="#3EC6E8"/>
+    <SolidColorBrush x:Key="Tint" Color="#263EC6E8"/>
+    <SolidColorBrush x:Key="Text" Color="#EDF3F6"/>
+    <SolidColorBrush x:Key="Muted" Color="#A4ADB8"/>
+    <SolidColorBrush x:Key="Panel" Color="#16191D"/>
+    <SolidColorBrush x:Key="Field" Color="#21252B"/>
+    <SolidColorBrush x:Key="FieldHover" Color="#2B3038"/>
+    <SolidColorBrush x:Key="Line" Color="#343A43"/>
+  </Window.Resources>
+  <Window.Styles>
+    <Style Selector="TextBlock.title"><Setter Property="FontSize" Value="26"/><Setter Property="FontWeight" Value="SemiBold"/></Style>
+    <Style Selector="TextBlock.h"><Setter Property="FontWeight" Value="SemiBold"/><Setter Property="Margin" Value="0,22,0,10"/></Style>
+    <Style Selector="TextBlock.hint"><Setter Property="Foreground" Value="{StaticResource Muted}"/><Setter Property="FontSize" Value="13"/><Setter Property="TextWrapping" Value="Wrap"/></Style>
+    <Style Selector="TextBlock.strong"><Setter Property="FontWeight" Value="SemiBold"/></Style>
+
+    <Style Selector="Button">
+      <Setter Property="Foreground" Value="{StaticResource Text}"/><Setter Property="Background" Value="{StaticResource Field}"/><Setter Property="Padding" Value="16,9"/><Setter Property="Cursor" Value="Hand"/><Setter Property="HorizontalContentAlignment" Value="Center"/>
+      <Setter Property="Template"><ControlTemplate>
+        <Panel><Border Background="{TemplateBinding Background}" CornerRadius="8"/><Border Name="o" Background="White" Opacity="0" CornerRadius="8"/>
+          <ContentPresenter Name="PART_ContentPresenter" Content="{TemplateBinding Content}" Foreground="{TemplateBinding Foreground}" Margin="{TemplateBinding Padding}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="Center"/></Panel>
+      </ControlTemplate></Setter>
+    </Style>
+    <Style Selector="Button:pointerover /template/ Border#o"><Setter Property="Opacity" Value="0.09"/></Style>
+    <Style Selector="Button:pressed /template/ Border#o"><Setter Property="Opacity" Value="0.02"/></Style>
+    <Style Selector="Button:disabled"><Setter Property="Opacity" Value="0.38"/></Style>
+
+    <Style Selector="RadioButton.tab">
+      <Setter Property="Foreground" Value="{StaticResource Muted}"/><Setter Property="Cursor" Value="Hand"/><Setter Property="FontSize" Value="15"/>
+      <Setter Property="Template"><ControlTemplate>
+        <Panel Height="64" Background="Transparent"><ContentPresenter Name="PART_ContentPresenter" Content="{TemplateBinding Content}" Foreground="{TemplateBinding Foreground}" Margin="16,0" VerticalAlignment="Center"/><Border Name="u" Height="3" CornerRadius="1.5" Margin="16,0" VerticalAlignment="Bottom" Background="{StaticResource Accent}" Opacity="0"/></Panel>
+      </ControlTemplate></Setter>
+    </Style>
+    <Style Selector="RadioButton.tab:pointerover"><Setter Property="Foreground" Value="{StaticResource Text}"/></Style>
+    <Style Selector="RadioButton.tab:checked"><Setter Property="Foreground" Value="{StaticResource Text}"/></Style>
+    <Style Selector="RadioButton.tab:checked /template/ Border#u"><Setter Property="Opacity" Value="1"/></Style>
+
+    <Style Selector="RadioButton.tile">
+      <Setter Property="Foreground" Value="{StaticResource Text}"/><Setter Property="Cursor" Value="Hand"/><Setter Property="Margin" Value="0,0,8,8"/><Setter Property="HorizontalAlignment" Value="Stretch"/><Setter Property="HorizontalContentAlignment" Value="Left"/>
+      <Setter Property="Template"><ControlTemplate>
+        <Border Name="b" Background="{StaticResource Field}" CornerRadius="8" BorderThickness="1.5" BorderBrush="Transparent" Padding="13,9" MinHeight="40"><ContentPresenter Name="PART_ContentPresenter" Content="{TemplateBinding Content}" Foreground="{TemplateBinding Foreground}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="Center"/></Border>
+      </ControlTemplate></Setter>
+    </Style>
+    <Style Selector="RadioButton.seg"><Setter Property="HorizontalContentAlignment" Value="Center"/></Style>
+    <Style Selector="RadioButton.tile:pointerover /template/ Border#b"><Setter Property="Background" Value="{StaticResource FieldHover}"/></Style>
+    <Style Selector="RadioButton.tile:checked /template/ Border#b"><Setter Property="Background" Value="{StaticResource Tint}"/><Setter Property="BorderBrush" Value="{StaticResource Accent}"/></Style>
+
+    <Style Selector="RadioButton.callout">
+      <Setter Property="Foreground" Value="{StaticResource Text}"/><Setter Property="Cursor" Value="Hand"/><Setter Property="Width" Value="172"/><Setter Property="Height" Value="56"/>
+      <Setter Property="Template"><ControlTemplate>
+        <Border Name="b" Background="#D9181B1F" CornerRadius="10" BorderThickness="1.5" BorderBrush="#3D444E" Padding="12,0"><ContentPresenter Name="PART_ContentPresenter" Content="{TemplateBinding Content}" Foreground="{TemplateBinding Foreground}" VerticalAlignment="Center"/></Border>
+      </ControlTemplate></Setter>
+    </Style>
+    <Style Selector="RadioButton.callout:pointerover /template/ Border#b"><Setter Property="BorderBrush" Value="#7F95A3"/></Style>
+    <Style Selector="RadioButton.callout:checked /template/ Border#b"><Setter Property="BorderBrush" Value="{StaticResource Accent}"/></Style>
+
+    <Style Selector="RadioButton.swatch">
+      <Setter Property="Cursor" Value="Hand"/><Setter Property="Margin" Value="5,0"/><Setter Property="MinHeight" Value="0"/>
+      <Setter Property="Template"><ControlTemplate>
+        <Panel Width="28" Height="28" Background="Transparent"><Ellipse Name="r" StrokeThickness="2" Stroke="Transparent"/><Ellipse Margin="5" Fill="{TemplateBinding Background}" Stroke="#66FFFFFF" StrokeThickness="1"/></Panel>
+      </ControlTemplate></Setter>
+    </Style>
+    <Style Selector="RadioButton.dot">
+      <Setter Property="Cursor" Value="Hand"/><Setter Property="MinHeight" Value="0"/>
+      <Setter Property="Template"><ControlTemplate>
+        <Panel Width="32" Height="32" Background="Transparent"><Ellipse Name="r" Margin="4" StrokeThickness="2" Stroke="Transparent"/><Ellipse Margin="9" Fill="{TemplateBinding Background}"/></Panel>
+      </ControlTemplate></Setter>
+    </Style>
+    <Style Selector="RadioButton:pointerover /template/ Ellipse#r"><Setter Property="Stroke" Value="#7F95A3"/></Style>
+    <Style Selector="RadioButton:checked /template/ Ellipse#r"><Setter Property="Stroke" Value="{StaticResource Text}"/></Style>
+
+    <Style Selector="CheckBox">
+      <Setter Property="Foreground" Value="{StaticResource Text}"/><Setter Property="Cursor" Value="Hand"/><Setter Property="Margin" Value="0,0,8,14"/><Setter Property="HorizontalAlignment" Value="Stretch"/>
+      <Setter Property="Template"><ControlTemplate>
+        <DockPanel Background="Transparent"><Panel DockPanel.Dock="Right" Width="42" Height="24" Margin="14,0,0,0" VerticalAlignment="Center"><Border Name="t" CornerRadius="12" Background="#3A414B"/><Ellipse Name="k" Width="18" Height="18" Fill="#EDF3F6" HorizontalAlignment="Left" Margin="3,0"/></Panel><ContentPresenter Name="PART_ContentPresenter" Content="{TemplateBinding Content}" Foreground="{TemplateBinding Foreground}" VerticalAlignment="Center"/></DockPanel>
+      </ControlTemplate></Setter>
+    </Style>
+    <Style Selector="CheckBox:checked /template/ Border#t"><Setter Property="Background" Value="{StaticResource Accent}"/></Style>
+    <Style Selector="CheckBox:checked /template/ Ellipse#k"><Setter Property="HorizontalAlignment" Value="Right"/><Setter Property="Fill" Value="#04161C"/></Style>
+
+    <Style Selector="RepeatButton.track"><Setter Property="Focusable" Value="False"/><Setter Property="Template"><ControlTemplate><Border Background="Transparent"><Border Height="4" CornerRadius="2" Background="{TemplateBinding Background}"/></Border></ControlTemplate></Setter></Style>
+    <Style Selector="Slider">
+      <Setter Property="Foreground" Value="{StaticResource Accent}"/><Setter Property="Cursor" Value="Hand"/><Setter Property="Height" Value="28"/>
+      <Setter Property="Template"><ControlTemplate>
+        <Track Name="PART_Track" Orientation="Horizontal" Minimum="{TemplateBinding Minimum}" Maximum="{TemplateBinding Maximum}" Value="{TemplateBinding Value, Mode=TwoWay}">
+          <Track.DecreaseButton><RepeatButton Name="PART_DecreaseButton" Classes="track" Background="{TemplateBinding Foreground}"/></Track.DecreaseButton>
+          <Track.IncreaseButton><RepeatButton Name="PART_IncreaseButton" Classes="track" Background="#3A414B"/></Track.IncreaseButton>
+          <Thumb Width="18" Height="18" MinWidth="18"><Thumb.Template><ControlTemplate><Ellipse Width="18" Height="18" Fill="#EDF3F6"/></ControlTemplate></Thumb.Template></Thumb>
+        </Track>
+      </ControlTemplate></Setter>
+    </Style>
+
+    <Style Selector="TextBox">
+      <Setter Property="FontSize" Value="15"/><Setter Property="Height" Value="38"/><Setter Property="Foreground" Value="{StaticResource Text}"/><Setter Property="Background" Value="{StaticResource Field}"/><Setter Property="BorderBrush" Value="{StaticResource Line}"/><Setter Property="CaretBrush" Value="{StaticResource Text}"/><Setter Property="SelectionBrush" Value="{StaticResource Accent}"/>
+      <Setter Property="Template"><ControlTemplate>
+        <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1.5" CornerRadius="8" ClipToBounds="True">
+          <ScrollViewer Name="PART_ScrollViewer" VerticalAlignment="Center" Margin="6,0" HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Disabled">
+            <TextPresenter Name="PART_TextPresenter" Text="{TemplateBinding Text, Mode=TwoWay}" CaretIndex="{TemplateBinding CaretIndex}" SelectionStart="{TemplateBinding SelectionStart}" SelectionEnd="{TemplateBinding SelectionEnd}" SelectionBrush="{TemplateBinding SelectionBrush}" CaretBrush="{TemplateBinding CaretBrush}" TextAlignment="Center"/>
+          </ScrollViewer></Border>
+      </ControlTemplate></Setter>
+    </Style>
+    <Style Selector="TextBox:focus"><Setter Property="Background" Value="{StaticResource FieldHover}"/></Style>
+    <Style Selector="TextBox.bad"><Setter Property="BorderBrush" Value="IndianRed"/></Style>
+  </Window.Styles>
+
+  <Grid RowDefinitions="64,*" ColumnDefinitions="*,432">
+    <Border Grid.RowSpan="2"><Border.Background><RadialGradientBrush Center="50%,50%" GradientOrigin="50%,45%" RadiusX="68%" RadiusY="72%"><GradientStop Color="#59606A" Offset="0"/><GradientStop Color="#33383F" Offset="0.45"/><GradientStop Color="#191C20" Offset="1"/></RadialGradientBrush></Border.Background></Border>
+    <Border Grid.RowSpan="2" Grid.Column="1" Background="{StaticResource Panel}"/>
+
+    <DockPanel Grid.ColumnSpan="2" LastChildFill="False">
+      <TextBlock Name="ModelText" Text="Attack Shark" FontSize="19" FontWeight="SemiBold" Margin="26,0,22,0" VerticalAlignment="Center"/>
+      <RadioButton Name="TabButtons" Content="Buttons" Classes="tab" GroupName="tab" IsChecked="True"/>
+      <RadioButton Name="TabDpi" Content="DPI" Classes="tab" GroupName="tab"/>
+      <RadioButton Name="TabPerf" Content="Performance" Classes="tab" GroupName="tab"/>
+      <RadioButton Name="TabSystem" Content="System" Classes="tab" GroupName="tab"/>
+      <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,28,0">
+        <Ellipse Name="Led" Width="8" Height="8" Fill="#7F95A3" Margin="0,1,8,0"/><TextBlock Name="StatusText" Text="Looking for your mouse…" Foreground="{StaticResource Muted}" FontSize="13" VerticalAlignment="Center"/>
+        <StackPanel Name="BatteryBox" Orientation="Horizontal" Margin="16,0,0,0" IsVisible="False"><Border Width="26" Height="13" CornerRadius="3" BorderBrush="{StaticResource Muted}" BorderThickness="1.5" Padding="1.5"><Border Name="BatteryFill" HorizontalAlignment="Left" CornerRadius="1" Background="{StaticResource Accent}"/></Border><Border Width="2" Height="5" Background="{StaticResource Muted}"/><TextBlock Name="BatteryText" FontSize="13" Margin="7,0,0,0"/></StackPanel>
+      </StackPanel>
+    </DockPanel>
+
+    <Viewbox Grid.Row="1" Margin="20,4,20,18">
+      <Canvas Name="StageCanvas" Width="780" Height="640" Background="Transparent">
+        <Ellipse IsHitTestVisible="False" Canvas.Left="150" Canvas.Top="375" Width="560" Height="195"><Ellipse.Fill><RadialGradientBrush><GradientStop Color="#A6000000" Offset="0"/><GradientStop Color="#66000000" Offset="0.55"/><GradientStop Color="#00000000" Offset="1"/></RadialGradientBrush></Ellipse.Fill></Ellipse>
+        <Panel Name="MouseBox" Canvas.Left="75" Canvas.Top="60" Width="650" Height="541" IsHitTestVisible="False"><Image Name="MouseImage" RenderOptions.BitmapInterpolationMode="HighQuality"/></Panel>
+        <Canvas Name="Callouts" Width="780" Height="640"/>
+        <StackPanel Name="Readout" Canvas.Left="24" Canvas.Top="478" Opacity="0" IsHitTestVisible="False"><TextBlock Name="ReadoutValue" FontSize="72" FontWeight="SemiBold" LineHeight="76"/><TextBlock Name="ReadoutText" FontSize="17" Foreground="#C3D1DA"/></StackPanel>
+        <TextBlock Name="Wake" Canvas.Left="0" Canvas.Top="30" Width="780" TextAlignment="Center" FontSize="24" FontWeight="SemiBold" TextWrapping="Wrap" IsHitTestVisible="False"/>
+        <Panel Canvas.Left="0" Canvas.Top="106" Width="780"><StackPanel Name="Choice" Orientation="Horizontal" HorizontalAlignment="Center"/></Panel>
+        <StackPanel Name="Skins" Canvas.Right="8" Canvas.Bottom="0" Orientation="Horizontal"/>
+      </Canvas>
+    </Viewbox>
+
+    <TextBlock Name="EmptyText" Grid.Row="1" Grid.Column="1" Classes="hint" FontSize="15" TextAlignment="Center" Margin="56,0" VerticalAlignment="Center" Text="Settings appear here as soon as the mouse answers."/>
+    <DockPanel Name="PanelBox" Grid.Row="1" Grid.Column="1" Margin="28,14,20,24" IsVisible="False">
+      <StackPanel DockPanel.Dock="Bottom" Margin="0,14,8,0">
+        <TextBlock Name="MessageText" TextWrapping="Wrap" Margin="0,0,0,12" MinHeight="19"/>
+        <Grid ColumnDefinitions="Auto,*">
+          <Button Name="RevertButton" Content="Discard" Margin="0,0,10,0" Height="46" IsEnabled="False"/>
+          <Button Name="ApplyButton" Grid.Column="1" Content="Apply to mouse" HorizontalAlignment="Stretch" Height="46" FontSize="15" Background="{StaticResource Accent}" Foreground="#04161C" FontWeight="SemiBold" IsEnabled="False"/>
+        </Grid>
+      </StackPanel>
+      <ScrollViewer Name="Scroll"><Panel Name="Body" IsEnabled="False">
+        <StackPanel Name="PageButtons">
+          <TextBlock Name="PartName" Classes="title"/>
+          <TextBlock Name="PartHint" Classes="hint" Margin="0,4,8,0"/>
+          <TextBlock Name="OldWarning" Margin="0,16,8,0" TextWrapping="Wrap" Foreground="#FFC27A" Text="The current function is the one that gets stuck. Pick one from the Media group."/>
+          <StackPanel Name="ActionsPanel"/>
+        </StackPanel>
+        <StackPanel Name="PageDpi" IsVisible="False">
+          <TextBlock Text="DPI stages" Classes="title"/>
+          <TextBlock Name="StageHint" Classes="hint" Margin="0,4,0,20"/>
+          <StackPanel Name="StagesPanel"/>
+          <StackPanel Orientation="Horizontal" Margin="0,6,0,10"><Button Name="AddStage" Content="Add stage"/><Button Name="RemoveStage" Content="Remove last" Margin="8,0,0,0"/></StackPanel>
+          <TextBlock Name="DpiHint" Classes="hint"/>
+        </StackPanel>
+        <StackPanel Name="PagePerf" IsVisible="False">
+          <TextBlock Text="Performance" Classes="title"/>
+          <TextBlock Classes="h" Text="Polling rate (Hz)"/>
+          <UniformGrid Name="RatePanel" Columns="4"/>
+          <TextBlock Name="RateHint" Classes="hint" Text="Above 1000 Hz the battery drains faster."/>
+          <DockPanel Margin="0,22,8,2"><TextBlock Name="DebounceText" DockPanel.Dock="Right" Classes="strong"/><TextBlock Text="Debounce" Classes="strong"/></DockPanel>
+          <Slider Name="DebounceSlider" Minimum="1" Maximum="10" IsSnapToTickEnabled="True" TickFrequency="1" Margin="0,0,8,0"/>
+          <TextBlock Classes="hint" Text="Lower: faster clicks. Higher: no accidental double clicks."/>
+          <TextBlock Name="LiftTitle" Classes="h" Text="Lift-off distance"/>
+          <UniformGrid Name="LiftPanel" Columns="2" Margin="0,0,0,12"/>
+          <CheckBox Name="Ripple"><StackPanel><TextBlock Text="Ripple control" Classes="strong"/><TextBlock Classes="hint" Text="Smooths movement at high DPI"/></StackPanel></CheckBox>
+          <CheckBox Name="Motion"><StackPanel><TextBlock Text="Motion sync" Classes="strong"/><TextBlock Classes="hint" Text="Lines sensor readings up with USB reports"/></StackPanel></CheckBox>
+          <CheckBox Name="Snap"><StackPanel><TextBlock Text="Angle snapping" Classes="strong"/><TextBlock Classes="hint" Text="Straightens hand-drawn lines"/></StackPanel></CheckBox>
+        </StackPanel>
+        <StackPanel Name="PageSystem" IsVisible="False">
+          <TextBlock Text="System" Classes="title"/>
+          <TextBlock Classes="h" Text="Go to sleep after"/>
+          <DockPanel Margin="0,0,8,8"><TextBlock DockPanel.Dock="Right" Text="seconds" Foreground="{StaticResource Muted}" VerticalAlignment="Center" Margin="10,0,0,0"/><TextBox Name="Sleep24" DockPanel.Dock="Right" Width="90"/><TextBlock Name="SleepLabel" VerticalAlignment="Center"/></DockPanel>
+          <DockPanel Name="Sleep2Row" Margin="0,0,8,10"><TextBlock DockPanel.Dock="Right" Text="seconds" Foreground="{StaticResource Muted}" VerticalAlignment="Center" Margin="10,0,0,0"/><TextBox Name="SleepBt" DockPanel.Dock="Right" Width="90"/><TextBlock Name="Sleep2Label" VerticalAlignment="Center"/></DockPanel>
+          <TextBlock Name="SleepHint" Classes="hint"/>
+          <StackPanel Name="HelperBox"><TextBlock Classes="h" Text="Volume and media buttons"/>
+            <CheckBox Name="AutoStartBox"><StackPanel><TextBlock Text="Start when I log in" Classes="strong"/><TextBlock Classes="hint" Text="Volume and media buttons work while a small background process runs."/></StackPanel></CheckBox></StackPanel>
+          <TextBlock Classes="h" Text="Settings on the mouse"/>
+          <Button Name="ReloadButton" Content="Read from mouse again" HorizontalAlignment="Stretch" Margin="0,0,8,8" Height="42"/>
+          <Button Name="RestoreButton" Content="Load original settings" HorizontalAlignment="Stretch" Margin="0,0,8,8" Height="42"/>
+          <TextBlock Classes="hint" Text="Original settings are the ones found on the first connection."/>
+          <Button Name="OtherModel" Content="This is a different model" HorizontalAlignment="Stretch" Margin="0,14,8,8" Height="42" IsVisible="False"/>
+        </StackPanel>
+      </Panel></ScrollViewer>
+    </DockPanel>
+  </Grid>
+</Window>

@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- The same protocol tests as tests/run.cmd: dotnet run -c Release (group) -->
+  <PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework><Nullable>disable</Nullable><ImplicitUsings>disable</ImplicitUsings><InvariantGlobalization>true</InvariantGlobalization><EnableDefaultCompileItems>false</EnableDefaultCompileItems></PropertyGroup>
+  <ItemGroup><Compile Include="../../Tests.cs;../../../linux/HidRaw.cs;../../../src/State.cs;../../../src/Mouse.cs;../../../src/RongYuan.cs;../../../src/Xenta.cs;../../../src/R6.cs;../../../src/Actions.cs" /></ItemGroup>
+</Project>

@@ -18,7 +18,7 @@ namespace X3Pro
     {
         public const string Arg = "--fundal";
         const string MutexName = "X3ProHelper", RunKey = @"Software\Microsoft\Windows\CurrentVersion\Run", RunValue = "X3Pro";
-        const int FirstVk = 0x7C, FirstUsage = 104;
+        const int FirstVk = 0x7C;
         // F13.. -> volume up, volume down, mute, play/pause, next, previous
         static readonly byte[] MediaVk = { 0xAF, 0xAE, 0xAD, 0xB3, 0xB0, 0xB1 };
 
@@ -30,8 +30,6 @@ namespace X3Pro
 
         readonly bool[] _held = new bool[MediaVk.Length];
         readonly int[] _lastDown = new int[MediaVk.Length];
-
-        public static bool Handles(byte[] code) { return code[0] == 0 && code[1] >= FirstUsage && code[1] < FirstUsage + MediaVk.Length && code[2] == 0 && code[3] == 0; }
 
         static string Exe { get { return System.Reflection.Assembly.GetExecutingAssembly().Location; } }
 

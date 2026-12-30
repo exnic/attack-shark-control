@@ -37,7 +37,9 @@ namespace X3Pro
 
         public Mouse(IPort port, Protocol protocol, bool wireless) { _port = port; _protocol = protocol; Wireless = wireless; }
 
-        static string PickPath { get { return Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "model.txt"); } }
+        /// <summary>Where the app keeps its few small files: next to the exe on Windows, in the user's config folder on Linux.</summary>
+        public static string DataDir = AppDomain.CurrentDomain.BaseDirectory;
+        static string PickPath { get { return Path.Combine(DataDir, "model.txt"); } }
         /// <summary>The model picked by the user when USB cannot tell, or null.</summary>
         public static string Picked
         {
@@ -55,7 +57,7 @@ namespace X3Pro
             {
                 try { return c.Open(); }
                 catch (MouseException e) { if (best == null || Rank(e) > Rank(best)) best = e; }
-                catch (System.ComponentModel.Win32Exception e) { if (best == null) best = new MouseException("Windows can't open the mouse: " + e.Message); }
+                catch (System.ComponentModel.Win32Exception e) { if (best == null) best = new MouseException("Can't open the mouse: " + e.Message); }
             }
             throw best;
         }

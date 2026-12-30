@@ -15,11 +15,13 @@ namespace X3Pro
             new ButtonAction("Left click", 1,0,240,0), new ButtonAction("Right click", 1,0,241,0),
             new ButtonAction("Middle click", 1,0,242,0), new ButtonAction("Forward", 1,0,244,0), new ButtonAction("Back", 1,0,243,0),
             new ButtonAction("Next DPI stage", 20,0,0,0), new ButtonAction("DPI +", 20,0,1,0), new ButtonAction("DPI −", 20,0,2,0),
-            // F13-F18, turned into media keys by Helper.cs (see there for why).
+            // F13-F18, turned into media keys by Helper.cs or linux/MediaHelper.cs (see there for why).
             new ButtonAction("Volume +", 0,104,0,0), new ButtonAction("Volume −", 0,105,0,0), new ButtonAction("Mute", 0,106,0,0),
             new ButtonAction("Play / Pause", 0,107,0,0), new ButtonAction("Next track", 0,108,0,0), new ButtonAction("Previous track", 0,109,0,0),
             new ButtonAction("Disabled", 0,0,0,0),
         };
+        /// <summary>F13-F18: they only become media keys while the background helper runs.</summary>
+        public static bool NeedsHelper(byte[] c) { return c[0] == 0 && c[1] >= 104 && c[1] <= 109 && c[2] == 0 && c[3] == 0; }
         // Codes written by the vendor software; recognised, but no longer offered.
         static readonly ButtonAction[] Legacy =
         {

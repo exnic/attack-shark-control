@@ -21,7 +21,7 @@
       <Setter Property="Foreground" Value="{StaticResource Text}"/><Setter Property="Background" Value="{StaticResource Field}"/><Setter Property="Padding" Value="16,9"/><Setter Property="Cursor" Value="Hand"/><Setter Property="HorizontalContentAlignment" Value="Center"/>
       <Setter Property="Template"><ControlTemplate>
         <Panel><Border Background="{TemplateBinding Background}" CornerRadius="8"/><Border Name="o" Background="White" Opacity="0" CornerRadius="8"/>
-          <ContentPresenter Name="PART_ContentPresenter" Content="{TemplateBinding Content}" Foreground="{TemplateBinding Foreground}" Margin="{TemplateBinding Padding}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="Center"/></Panel>
+          <ContentPresenter Name="content" Content="{TemplateBinding Content}" Foreground="{TemplateBinding Foreground}" Margin="{TemplateBinding Padding}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="Center"/></Panel>
       </ControlTemplate></Setter>
     </Style>
     <Style Selector="Button:pointerover /template/ Border#o"><Setter Property="Opacity" Value="0.09"/></Style>
@@ -31,7 +31,7 @@
     <Style Selector="RadioButton.tab">
       <Setter Property="Foreground" Value="{StaticResource Muted}"/><Setter Property="Cursor" Value="Hand"/><Setter Property="FontSize" Value="15"/>
       <Setter Property="Template"><ControlTemplate>
-        <Panel Height="64" Background="Transparent"><ContentPresenter Name="PART_ContentPresenter" Content="{TemplateBinding Content}" Foreground="{TemplateBinding Foreground}" Margin="16,0" VerticalAlignment="Center"/><Border Name="u" Height="3" CornerRadius="1.5" Margin="16,0" VerticalAlignment="Bottom" Background="{StaticResource Accent}" Opacity="0"/></Panel>
+        <Panel Height="64" Background="Transparent"><ContentPresenter Name="content" Content="{TemplateBinding Content}" Foreground="{TemplateBinding Foreground}" Margin="16,0" VerticalAlignment="Center"/><Border Name="u" Height="3" CornerRadius="1.5" Margin="16,0" VerticalAlignment="Bottom" Background="{StaticResource Accent}" Opacity="0"/></Panel>
       </ControlTemplate></Setter>
     </Style>
     <Style Selector="RadioButton.tab:pointerover"><Setter Property="Foreground" Value="{StaticResource Text}"/></Style>
@@ -41,7 +41,7 @@
     <Style Selector="RadioButton.tile">
       <Setter Property="Foreground" Value="{StaticResource Text}"/><Setter Property="Cursor" Value="Hand"/><Setter Property="Margin" Value="0,0,8,8"/><Setter Property="HorizontalAlignment" Value="Stretch"/><Setter Property="HorizontalContentAlignment" Value="Left"/>
       <Setter Property="Template"><ControlTemplate>
-        <Border Name="b" Background="{StaticResource Field}" CornerRadius="8" BorderThickness="1.5" BorderBrush="Transparent" Padding="13,9" MinHeight="40"><ContentPresenter Name="PART_ContentPresenter" Content="{TemplateBinding Content}" Foreground="{TemplateBinding Foreground}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="Center"/></Border>
+        <Border Name="b" Background="{StaticResource Field}" CornerRadius="8" BorderThickness="1.5" BorderBrush="Transparent" Padding="13,9" MinHeight="40"><ContentPresenter Name="content" Content="{TemplateBinding Content}" Foreground="{TemplateBinding Foreground}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="Center"/></Border>
       </ControlTemplate></Setter>
     </Style>
     <Style Selector="RadioButton.seg"><Setter Property="HorizontalContentAlignment" Value="Center"/></Style>
@@ -51,7 +51,7 @@
     <Style Selector="RadioButton.callout">
       <Setter Property="Foreground" Value="{StaticResource Text}"/><Setter Property="Cursor" Value="Hand"/><Setter Property="Width" Value="172"/><Setter Property="Height" Value="56"/>
       <Setter Property="Template"><ControlTemplate>
-        <Border Name="b" Background="#D9181B1F" CornerRadius="10" BorderThickness="1.5" BorderBrush="#3D444E" Padding="12,0"><ContentPresenter Name="PART_ContentPresenter" Content="{TemplateBinding Content}" Foreground="{TemplateBinding Foreground}" VerticalAlignment="Center"/></Border>
+        <Border Name="b" Background="#D9181B1F" CornerRadius="10" BorderThickness="1.5" BorderBrush="#3D444E" Padding="12,0"><ContentPresenter Name="content" Content="{TemplateBinding Content}" Foreground="{TemplateBinding Foreground}" VerticalAlignment="Center"/></Border>
       </ControlTemplate></Setter>
     </Style>
     <Style Selector="RadioButton.callout:pointerover /template/ Border#b"><Setter Property="BorderBrush" Value="#7F95A3"/></Style>
@@ -75,19 +75,20 @@
     <Style Selector="CheckBox">
       <Setter Property="Foreground" Value="{StaticResource Text}"/><Setter Property="Cursor" Value="Hand"/><Setter Property="Margin" Value="0,0,8,14"/><Setter Property="HorizontalAlignment" Value="Stretch"/>
       <Setter Property="Template"><ControlTemplate>
-        <DockPanel Background="Transparent"><Panel DockPanel.Dock="Right" Width="42" Height="24" Margin="14,0,0,0" VerticalAlignment="Center"><Border Name="t" CornerRadius="12" Background="#3A414B"/><Ellipse Name="k" Width="18" Height="18" Fill="#EDF3F6" HorizontalAlignment="Left" Margin="3,0"/></Panel><ContentPresenter Name="PART_ContentPresenter" Content="{TemplateBinding Content}" Foreground="{TemplateBinding Foreground}" VerticalAlignment="Center"/></DockPanel>
+        <DockPanel Background="Transparent"><Panel DockPanel.Dock="Right" Width="42" Height="24" Margin="14,0,0,0" VerticalAlignment="Center"><Border Name="t" CornerRadius="12" Background="#3A414B"/><Ellipse Name="k" Width="18" Height="18" Fill="#EDF3F6" HorizontalAlignment="Left" Margin="3,0"/></Panel><ContentPresenter Name="content" Content="{TemplateBinding Content}" Foreground="{TemplateBinding Foreground}" VerticalAlignment="Center"/></DockPanel>
       </ControlTemplate></Setter>
     </Style>
     <Style Selector="CheckBox:checked /template/ Border#t"><Setter Property="Background" Value="{StaticResource Accent}"/></Style>
     <Style Selector="CheckBox:checked /template/ Ellipse#k"><Setter Property="HorizontalAlignment" Value="Right"/><Setter Property="Fill" Value="#04161C"/></Style>
 
-    <Style Selector="RepeatButton.track"><Setter Property="Focusable" Value="False"/><Setter Property="Template"><ControlTemplate><Border Background="Transparent"><Border Height="4" CornerRadius="2" Background="{TemplateBinding Background}"/></Border></ControlTemplate></Setter></Style>
-    <Style Selector="Slider">
+    <Style Selector="Slider:horizontal">
       <Setter Property="Foreground" Value="{StaticResource Accent}"/><Setter Property="Cursor" Value="Hand"/><Setter Property="Height" Value="28"/>
       <Setter Property="Template"><ControlTemplate>
         <Track Name="PART_Track" Orientation="Horizontal" Minimum="{TemplateBinding Minimum}" Maximum="{TemplateBinding Maximum}" Value="{TemplateBinding Value, Mode=TwoWay}">
-          <Track.DecreaseButton><RepeatButton Name="PART_DecreaseButton" Classes="track" Background="{TemplateBinding Foreground}"/></Track.DecreaseButton>
-          <Track.IncreaseButton><RepeatButton Name="PART_IncreaseButton" Classes="track" Background="#3A414B"/></Track.IncreaseButton>
+          <Track.DecreaseButton><RepeatButton Name="PART_DecreaseButton" Focusable="False" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Background="{TemplateBinding Foreground}">
+            <RepeatButton.Template><ControlTemplate><Border Background="Transparent"><Border Height="4" CornerRadius="2" VerticalAlignment="Center" Background="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Slider}}"/></Border></ControlTemplate></RepeatButton.Template></RepeatButton></Track.DecreaseButton>
+          <Track.IncreaseButton><RepeatButton Name="PART_IncreaseButton" Focusable="False" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Background="#3A414B">
+            <RepeatButton.Template><ControlTemplate><Border Background="Transparent"><Border Height="4" CornerRadius="2" VerticalAlignment="Center" Background="#3A414B"/></Border></ControlTemplate></RepeatButton.Template></RepeatButton></Track.IncreaseButton>
           <Thumb Width="18" Height="18" MinWidth="18"><Thumb.Template><ControlTemplate><Ellipse Width="18" Height="18" Fill="#EDF3F6"/></ControlTemplate></Thumb.Template></Thumb>
         </Track>
       </ControlTemplate></Setter>

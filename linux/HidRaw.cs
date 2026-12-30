@@ -34,7 +34,7 @@ namespace X3Pro
         [DllImport("libc", SetLastError = true)] public static extern int ioctl(int fd, nuint request, nint value);
         [DllImport("libc", SetLastError = true)] public static extern nint read(int fd, byte[] b, nint n);
         [DllImport("libc", SetLastError = true)] public static extern nint write(int fd, byte[] b, nint n);
-        [DllImport("libc", SetLastError = true)] public static extern int poll(PollFd[] fds, nuint n, int ms);
+        [DllImport("libc", SetLastError = true)] public static extern int poll([In, Out] PollFd[] fds, nuint n, int ms);
         [DllImport("libc", SetLastError = true)] public static extern int access(string path, int mode);
         public static int Check(int r) { if (r < 0) throw new Win32Exception(Marshal.GetLastWin32Error()); return r; }
     }
@@ -44,6 +44,9 @@ namespace X3Pro
     {
         readonly int _featureLen; int _fd;
         HidDevice(int fd, int featureLen) { _fd = fd; _featureLen = featureLen; }
+
+        /// <summary>Files in /sys claim a size they don't have, which File.ReadAllBytes takes for a read error.</summary>
+        static byte[] ReadSys(string path) { using (var f = File.OpenRead(path)) using (var m = new MemoryStream()) { f.CopyTo(m); return m.ToArray(); } }
 
         /// <summary>One entry per top-level collection, as Windows lists them. Works without access to the device itself.</summary>
         public static List<HidInfo> Enumerate(int vid)
@@ -57,7 +60,7 @@ namespace X3Pro
                     // HID_ID=0003:00003151:0000402D (bus, vendor, product)
                     var id = File.ReadLines(dir + "/device/uevent").First(l => l.StartsWith("HID_ID=")).Substring(7).Split(':').Select(x => Convert.ToInt32(x, 16)).ToArray();
                     if (id[0] != 3 || id[1] != vid) continue;
-                    foreach (var c in Parse(File.ReadAllBytes(dir + "/device/report_descriptor"))) { c.Path = "/dev/" + Path.GetFileName(dir); c.Vid = id[1]; c.Pid = id[2]; res.Add(c); }
+                    foreach (var c in Parse(ReadSys(dir + "/device/report_descriptor"))) { c.Path = "/dev/" + Path.GetFileName(dir); c.Vid = id[1]; c.Pid = id[2]; res.Add(c); }
                 }
                 catch (Exception e) when (e is IOException || e is InvalidOperationException || e is UnauthorizedAccessException) { }   // unplugged meanwhile
             return res;

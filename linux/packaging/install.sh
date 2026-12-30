@@ -1,6 +1,7 @@
 #!/bin/sh
 # Installs Attack Shark Control for all users. "./install.sh --remove" takes it out again.
 set -e
+case "$1" in ""|--remove) ;; *) echo "Usage: ./install.sh [--remove]" >&2; exit 2;; esac
 cd "$(dirname "$0")"
 [ "$(id -u)" = 0 ] || exec sudo sh ./install.sh "$@"
 rules=/etc/udev/rules.d/60-attack-shark-control.rules

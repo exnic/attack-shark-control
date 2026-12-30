@@ -143,19 +143,25 @@ def main():
     dev = X3Pro() if kind == "x3pro" else Xenta(0x85, X6, None) if kind == "x6" else Xenta(0x55, X11, X11_KEYS) if kind == "x11" else Xenta(0x10, X6, None)
     log = sys.argv[2] if len(sys.argv) > 2 else None
     print("ready", flush=True)
+    typed = b""
     while True:
         ready = select.select([p.fd for p in dev.ports] + [sys.stdin], [], [], 0.2)[0]
         for p in dev.ports:
             if p.fd in ready: p.handle(dev)
         dev.tick()
         if sys.stdin in ready:
-            line = sys.stdin.readline()
-            if not line or line.strip() == "quit": return
-            w = line.split()
+            got = os.read(0, 4096)   # not readline: it would keep further lines in its own buffer, where select can't see them
+            if not got: return
+            typed += got
+        while b"\n" in typed:
+            line, typed = typed.split(b"\n", 1)
+            w = line.decode().split()
+            if w[0] == "quit": return
             if w[0] in ("sleep", "wake"): dev.asleep = w[0] == "sleep"
             if w[0] in ("tap", "down"): dev.keyboard.send(bytes([3, 0, int(w[1]), 0, 0, 0, 0, 0]))
             if w[0] == "tap": time.sleep(0.02)
             if w[0] in ("tap", "up"): dev.keyboard.send(bytes([3, 0, 0, 0, 0, 0, 0, 0]))
+            if w[0] == "tap": time.sleep(0.02)
         if log:
             with open(log + ".new", "w") as f: json.dump({"writes": dev.writes, "errors": dev.errors}, f)
             os.replace(log + ".new", log)

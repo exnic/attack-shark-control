@@ -192,7 +192,7 @@ namespace X3Pro
 
         static readonly string[] GroupNames = { "Click", "DPI", "Media", "Other" };
         static int GroupOf(ButtonAction a) { return a.Code[0] == 1 ? 0 : a.Code[0] == 20 ? 1 : ButtonAction.NeedsHelper(a.Code) ? 2 : 3; }
-        static TextBlock Label(string text, string style) { var t = new TextBlock { Text = text }; t.Classes.Add(style); return t; }
+        static TextBlock Label(string text, string style, double right = 0) { var t = new TextBlock { Text = text }; if (right > 0) t.Margin = new Thickness(0, 0, right, 0); t.Classes.Add(style); return t; }
         void FillActions()
         {
             ActionsPanel.Children.Clear();
@@ -209,7 +209,7 @@ namespace X3Pro
                 ActionsPanel.Children.Add(Label(GroupNames[g.Key], "h"));
                 var grid = new Avalonia.Controls.Primitives.UniformGrid { Columns = 2 }; ActionsPanel.Children.Add(grid);
                 foreach (var a in g) grid.Children.Add(Tile(a, current));
-                if (g.Key == 2 && !_edit.Caps.NativeMedia && (MediaHelper.Problem != null || !MediaHelper.AutoStart)) ActionsPanel.Children.Add(Label(MediaHelper.Problem ?? "These work while a small background process runs. To start it when you log in, see System.", "hint"));
+                if (g.Key == 2 && !_edit.Caps.NativeMedia && (MediaHelper.Problem != null || !MediaHelper.AutoStart)) ActionsPanel.Children.Add(Label(MediaHelper.Problem ?? "These work while a small background process runs. To start it when you log in, see System.", "hint", 8));
                 if (g.Key != 3) continue;
                 if (!ButtonAction.All.Contains(current)) grid.Children.Add(Tile(current, current));
                 var rec = new Button { Content = _recording ? "Press the key now…" : "Pick a key", Margin = new Thickness(0, 0, 8, 8), HorizontalAlignment = HorizontalAlignment.Stretch }; ToolTip.SetTip(rec, "One key, alone or with up to 2 modifiers (Ctrl, Shift, Alt, Super)");

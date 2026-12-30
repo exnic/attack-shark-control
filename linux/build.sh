@@ -11,6 +11,13 @@ top="$work/$name-$version"; mkdir "$top"
 install -m755 "$work/bin/$name" "$top/$name"
 install -m644 packaging/$name.desktop packaging/$name.png packaging/60-$name.rules ../LICENSE "$top/"
 install -m755 packaging/install.sh "$top/"
+# Licenses of everything bundled in the single file, from the exact packages it was built with.
+packages=$(dotnet nuget locals global-packages --list | sed 's/^global-packages: //')
+runtime=$(ls -d "$packages"/microsoft.netcore.app.runtime.linux-x64/* | sort -V | tail -1)
+skia=$(sed -n 's:.*"skiasharp.nativeassets.linux/\([0-9.]*\)".*:\1:p' obj/project.assets.json | head -1)
+harfbuzz=$(sed -n 's:.*"harfbuzzsharp.nativeassets.linux/\([0-9.]*\)".*:\1:p' obj/project.assets.json | head -1)
+cat packaging/third-party.txt "$runtime/LICENSE.TXT" "$runtime/THIRD-PARTY-NOTICES.TXT" "$packages/skiasharp.nativeassets.linux/$skia/LICENSE.txt" "$packages/skiasharp.nativeassets.linux/$skia/THIRD-PARTY-NOTICES.txt" \
+  "$packages/harfbuzzsharp.nativeassets.linux/$harfbuzz/LICENSE.txt" "$packages/harfbuzzsharp.nativeassets.linux/$harfbuzz/THIRD-PARTY-NOTICES.txt" | tr -d '\r' > "$top/THIRD-PARTY-NOTICES.txt"
 tar -C "$work" --owner=0 --group=0 -czf "$out/$name-$version-linux-x64.tar.gz" "$name-$version"
 deb="$work/deb"
 install -Dm755 "$top/$name" "$deb/usr/bin/$name"
@@ -18,6 +25,7 @@ install -Dm644 packaging/$name.desktop "$deb/usr/share/applications/$name.deskto
 install -Dm644 packaging/$name.png "$deb/usr/share/icons/hicolor/256x256/apps/$name.png"
 install -Dm644 packaging/60-$name.rules "$deb/usr/lib/udev/rules.d/60-$name.rules"
 install -Dm644 ../LICENSE "$deb/usr/share/doc/$name/copyright"
+install -Dm644 "$top/THIRD-PARTY-NOTICES.txt" "$deb/usr/share/doc/$name/THIRD-PARTY-NOTICES.txt"
 mkdir "$deb/DEBIAN"
 cat > "$deb/DEBIAN/control" <<CONTROL
 Package: $name

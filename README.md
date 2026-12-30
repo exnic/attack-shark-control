@@ -70,7 +70,7 @@ On Windows this works while the app's icon is next to the clock, on Linux while 
 
 ```
 sh linux/build.sh
-cd tests/linux/protocol && dotnet run -c Release
+for t in old new xenta xenta2 r6; do dotnet run -c Release --project tests/linux/protocol $t; done
 ```
 
 `tests/linux/e2e.py` drives the installed app on a virtual display against mice simulated by the kernel (`uhid`). Run it as root in a virtual machine.

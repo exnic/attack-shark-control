@@ -1,0 +1,7 @@
+# build output
+*.exe
+# written by the app next to the exe
+culoare.txt
+model.txt
+setari-initiale.txt
+original-settings-*.txt

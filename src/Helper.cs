@@ -68,6 +68,7 @@ namespace X3Pro
                     });
                     if (!ok) icon.ShowBalloonTip(8000, "X3 Pro", "Can't read key presses, so the media buttons won't work.", WF.ToolTipIcon.Warning);
                     WF.Application.Run();
+                    GC.KeepAlive(w);   // without this the garbage collector closes the listening window after a while and the buttons go dead
                     icon.Visible = false;
                 }
                 return 0;
